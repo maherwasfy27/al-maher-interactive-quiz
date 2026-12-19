@@ -132,32 +132,31 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
     import {
-      getFirestore, collection, query, where, getDocs
+      getFirestore, collection, getDocs
     } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
 
- // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyDuxXfIHEMyCcGPutXJ_2SGSweLs_01tjY",
-  authDomain: "al-maher-interactive-arena.firebaseapp.com",
-  databaseURL: "https://al-maher-interactive-arena-default-rtdb.firebaseio.com",
-  projectId: "al-maher-interactive-arena",
-  storageBucket: "al-maher-interactive-arena.firebasestorage.app",
-  messagingSenderId: "925982629803",
-  appId: "1:925982629803:web:ab75e43c95279f201fbcee",
-  measurementId: "G-SF1QQBPXD0"
-};
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDuxXfIHEMyCcGPutXJ_2SGSweLs_01tjY",
+      authDomain: "al-maher-interactive-arena.firebaseapp.com",
+      databaseURL: "https://al-maher-interactive-arena-default-rtdb.firebaseio.com",
+      projectId: "al-maher-interactive-arena",
+      storageBucket: "al-maher-interactive-arena.firebasestorage.app",
+      messagingSenderId: "925982629803",
+      appId: "1:925982629803:web:ab75e43c95279f201fbcee",
+      measurementId: "G-SF1QQBPXD0"
+    };
 
     const LEADERBOARD_COLLECTION = "al_maher_leaderboard";
 
-    // أضف أي امتحان جديد هنا مع تحديد المرحلة (Primary / Prep / Secondary / University)
     const QUIZZES = [
       {
         quizId: "trig-sec1-u2",
         title: "Secondary 1 — Trigonometry (Unit 2)",
         stage: "Secondary",
         file: "trig-sec1-u2.html",
-        questions: 50,
-        duration: "60 min"
+        matchText: "test 4",
+        questions: 15,
+        duration: "25 min"
       }
     ];
 
@@ -224,57 +223,32 @@ const FIREBASE_CONFIG = {
       });
     }
 
-   async function loadLeaderboard(quizId) {
-  bodyEl.innerHTML = `<tr><td colspan="3">جاري التحميل...</td></tr>`;
-  if (!db) return;
+    async function loadLeaderboard(quizId) {
+      bodyEl.innerHTML = `<tr><td colspan="3">جاري التحميل...</td></tr>`;
+      if (!db) return;
 
-  const currentQuiz = QUIZZES.find(q => q.quizId === quizId);
-  const matchKey = (currentQuiz?.matchText || "").toLowerCase();
-
-  try {
-    const snap = await getDocs(collection(db, LEADERBOARD_COLLECTION));
-    if (snap.empty) {
-      bodyEl.innerHTML = `<tr><td colspan="3">لا توجد نتائج مسجلة لهذا الامتحان بعد.</td></tr>`;
-      return;
-    }
-
-    const rows = snap.docs
-      .map(doc => doc.data())
-      .filter(d => {
-        if (d.quizId) return d.quizId === quizId;
-        const title = String(d.examTitle || "").toLowerCase();
-        return matchKey ? title.includes(matchKey) : true;
-      })
-      .sort((a, b) =>
-        (b.percentage ?? b.score ?? 0) - (a.percentage ?? a.score ?? 0) ||
-        (a.elapsedSeconds ?? 1e9) - (b.elapsedSeconds ?? 1e9)
-      )
-      .slice(0, 10);
-
-    if (!rows.length) {
-      bodyEl.innerHTML = `<tr><td colspan="3">لا توجد نتائج مسجلة لهذا الامتحان بعد.</td></tr>`;
-      return;
-    }
-
-    bodyEl.innerHTML = rows.map((d, idx) => {
-      const scoreText = d.total ? `${d.score}/${d.total}` : `${d.score ?? 0}`;
-      return `<tr><td>${idx + 1}</td><td>${d.studentName || "طالب"}</td><td>${scoreText}</td></tr>`;
-    }).join("");
-  } catch (err) {
-    bodyEl.innerHTML = `<tr><td colspan="3">تعذر تحميل النتائج (راجع قواعد Firestore).</td></tr>`;
-  }
-}
+      const currentQuiz = QUIZZES.find(q => q.quizId === quizId);
+      const matchKey = (currentQuiz?.matchText || "").toLowerCase();
 
       try {
-        const q = query(collection(db, LEADERBOARD_COLLECTION), where("quizId", "==", quizId));
-        const snap = await getDocs(q);
+        const snap = await getDocs(collection(db, LEADERBOARD_COLLECTION));
         if (snap.empty) {
           bodyEl.innerHTML = `<tr><td colspan="3">لا توجد نتائج مسجلة لهذا الامتحان بعد.</td></tr>`;
           return;
         }
-        const rows = snap.docs
-          .map(doc => doc.data())
-          .sort((a, b) => (b.percent ?? b.percentage ?? b.score ?? 0) - (a.percent ?? a.percentage ?? a.score ?? 0) || (a.durationSec ?? a.elapsedSeconds ?? 1e9) - (b.durationSec ?? b.elapsedSeconds ?? 1e9))
+
+        const allRows = snap.docs.map(doc => doc.data());
+        const matched = allRows.filter(d => {
+          if (d.quizId) return d.quizId === quizId;
+          const title = String(d.examTitle || "").toLowerCase();
+          return matchKey ? title.includes(matchKey) : false;
+        });
+
+        const rows = (matched.length ? matched : allRows)
+          .sort((a, b) =>
+            (b.percentage ?? b.score ?? 0) - (a.percentage ?? a.score ?? 0) ||
+            (a.elapsedSeconds ?? 1e9) - (b.elapsedSeconds ?? 1e9)
+          )
           .slice(0, 10);
 
         bodyEl.innerHTML = rows.map((d, idx) => {
@@ -283,7 +257,7 @@ const FIREBASE_CONFIG = {
           return `<tr><td>${idx + 1}</td><td>${d.studentName || "طالب"}</td><td>${scoreText}</td></tr>`;
         }).join("");
       } catch (err) {
-        bodyEl.innerHTML = `<tr><td colspan="3">تعذر تحميل النتائج (راجع قواعد Firestore أو Console).</td></tr>`;
+        bodyEl.innerHTML = `<tr><td colspan="3">تعذر تحميل النتائج (راجع قواعد Firestore).</td></tr>`;
       }
     }
 
