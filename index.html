@@ -10,6 +10,9 @@
       --navy-2: #114B6B;
       --green: #0B6B3A;
       --orange: #D97A2B;
+      --gold: #E5A93C;
+      --silver: #9FB0BC;
+      --bronze: #C87D55;
       --bg: #F4F8FB;
       --surface: #FFFFFF;
       --text: #14222C;
@@ -20,21 +23,22 @@
     body {
       margin: 0;
       font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      background: linear-gradient(180deg, #EBFDFF 0%, var(--bg) 280px);
+      background: linear-gradient(180deg, #EBFDFF 0%, var(--bg) 320px);
       color: var(--text);
     }
     .hero {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 70%, var(--green) 100%);
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 68%, var(--green) 100%);
       color: #fff;
       padding: 28px 20px;
       border-bottom: 4px solid var(--orange);
     }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
     .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
     .brand { display: flex; align-items: center; gap: 14px; }
     .logo-badge {
-      width: 56px; height: 56px; border-radius: 16px; background: var(--surface); color: var(--navy);
-      display: grid; place-items: center; font-weight: 900; font-size: 24px; border: 3px solid var(--orange);
+      width: 58px; height: 58px; border-radius: 18px; background: var(--surface); color: var(--navy);
+      display: grid; place-items: center; font-weight: 900; font-size: 26px; border: 3px solid var(--orange);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
     }
     .hero h1 { margin: 0; font-size: 24px; }
     .slogan { margin: 4px 0 0; color: #FFE4C4; font-size: 14px; font-weight: 600; }
@@ -42,11 +46,14 @@
     .btn {
       border: 0; border-radius: 10px; padding: 10px 14px; font-size: 14px; font-weight: 700;
       cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
+    .btn:active { transform: scale(0.98); }
     .btn-orange { background: var(--orange); color: #fff; }
     .btn-light { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
     .btn-navy { background: var(--navy); color: #fff; }
     .btn-outline { background: #fff; color: var(--navy); border: 1px solid var(--border); }
+
     .toolbar { margin: 22px 0 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
     .filters { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
@@ -55,24 +62,89 @@
     }
     .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
     .search { min-width: 240px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: #fff; font-size: 14px; }
-    .layout { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; padding-bottom: 40px; }
-    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+
+    .layout { display: grid; grid-template-columns: 1.55fr 1fr; gap: 22px; padding-bottom: 44px; align-items: start; }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 14px; }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--navy-2);
-      border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      border-radius: 16px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      box-shadow: 0 6px 18px rgba(15, 59, 90, 0.05);
     }
     .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #EBFDFF; color: var(--navy); }
     .card h3 { margin: 8px 0 6px; font-size: 18px; color: var(--navy); }
     .card p { margin: 0; color: var(--muted); font-size: 13px; }
     .card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; height: fit-content; }
-    .panel h2 { margin: 0 0 10px; font-size: 18px; color: var(--navy); }
-    .status { font-size: 12px; padding: 6px 10px; border-radius: 8px; background: #F2F6F9; color: var(--muted); margin-bottom: 12px; }
-    select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 12px; font-size: 14px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: right; }
-    th { color: var(--navy); }
+
+    /* لوحة الصدارة المميزة */
+    .panel {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7FBFE 100%);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--gold);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 14px 34px rgba(15, 59, 90, 0.10);
+    }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .panel h2 { margin: 0; font-size: 20px; color: var(--navy); }
+    .count-pill {
+      background: #EBFDFF; color: var(--navy); border: 1px solid #BFEBF2;
+      font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    }
+    .admin-status {
+      display: none; font-size: 12px; padding: 6px 10px; border-radius: 8px;
+      background: #EAF7F0; color: var(--green); border: 1px solid #BFE5D0; margin-bottom: 12px; font-weight: 700;
+    }
+    .admin-status.visible { display: block; }
+    .controls-row { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 14px; }
+    select, .mini-search {
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: #fff; font-size: 14px; color: var(--text);
+    }
+
+    /* منصة التتويج للمراكز الثلاثة الأولى */
+    .podium {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-items: end; margin: 12px 0 16px;
+    }
+    .pod-card {
+      border-radius: 14px; padding: 12px 8px; text-align: center; border: 1px solid var(--border);
+      background: #fff; position: relative;
+    }
+    .pod-1 {
+      order: 2; padding-top: 18px; padding-bottom: 16px;
+      background: linear-gradient(180deg, #FFF8E5 0%, #FFFFFF 100%);
+      border-color: var(--gold); box-shadow: 0 8px 20px rgba(229, 169, 60, 0.22);
+    }
+    .pod-2 { order: 1; background: linear-gradient(180deg, #F3F6F9 0%, #FFFFFF 100%); border-color: var(--silver); }
+    .pod-3 { order: 3; background: linear-gradient(180deg, #FDF3EC 0%, #FFFFFF 100%); border-color: var(--bronze); }
+    .medal { font-size: 20px; display: block; margin-bottom: 4px; }
+    .pod-name { font-weight: 800; font-size: 13px; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pod-score { font-weight: 900; font-size: 15px; color: var(--green); margin-top: 4px; }
+    .pod-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .lb-list { display: flex; flex-direction: column; gap: 8px; max-height: 460px; overflow-y: auto; padding-left: 2px; }
+    .lb-row {
+      display: grid; grid-template-columns: 42px 1fr auto; gap: 10px; align-items: center;
+      background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+    }
+    .lb-row.top-1 { border-color: var(--gold); background: #FFFDF6; }
+    .lb-row.top-2 { border-color: var(--silver); }
+    .lb-row.top-3 { border-color: var(--bronze); }
+    .rank-badge {
+      width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
+      font-weight: 900; font-size: 14px; background: var(--navy); color: #fff;
+    }
+    .top-1 .rank-badge { background: var(--gold); color: #14222C; }
+    .top-2 .rank-badge { background: var(--silver); color: #14222C; }
+    .top-3 .rank-badge { background: var(--bronze); color: #fff; }
+    .student-name { font-weight: 800; font-size: 14px; color: var(--navy); }
+    .student-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .score-box { text-align: left; }
+    .score-main { font-weight: 900; font-size: 14px; color: var(--green); }
+    .score-pct { font-size: 11px; font-weight: 700; color: var(--orange); }
+    .empty-msg { text-align: center; color: var(--muted); padding: 18px 10px; font-size: 13px; }
+
     footer { text-align: center; color: var(--muted); font-size: 13px; padding: 20px 16px 34px; border-top: 1px solid var(--border); background: #fff; }
   </style>
 </head>
@@ -109,20 +181,22 @@
       <section class="grid" id="quizGrid"></section>
 
       <aside class="panel">
-        <h2>لوحة الصدارة المباشرة</h2>
-        <div class="status" id="dbStatus">جاري فحص اتصال Firebase...</div>
-        <label for="leaderboardQuizSelect">اختر الامتحان:</label>
-        <select id="leaderboardQuizSelect"></select>
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>الطالب</th>
-              <th>الدرجة</th>
-            </tr>
-          </thead>
-          <tbody id="leaderboardBody"></tbody>
-        </table>
+        <div class="panel-head">
+          <h2>🏆 لوحة الصدارة المباشرة</h2>
+          <span class="count-pill" id="studentsCount">0 طالب</span>
+        </div>
+
+        <div class="admin-status" id="adminStatus">وضع المدرس مفعل</div>
+
+        <div class="controls-row">
+          <select id="leaderboardQuizSelect"></select>
+          <input class="mini-search" id="studentFilterInput" type="search" placeholder="ابحث عن اسم طالب لمعرفة ترتيبه..." />
+        </div>
+
+        <div class="podium" id="podiumBox"></div>
+        <div class="lb-list" id="leaderboardList">
+          <div class="empty-msg">جاري تحميل ترتيب الطلاب...</div>
+        </div>
       </aside>
     </div>
   </main>
@@ -131,9 +205,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
-    import {
-      getFirestore, collection, getDocs
-    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+    import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
 
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyDuxXfIHEMyCcGPutXJ_2SGSweLs_01tjY",
@@ -147,6 +219,7 @@
     };
 
     const LEADERBOARD_COLLECTION = "al_maher_leaderboard";
+    const isAdminView = new URLSearchParams(window.location.search).get("admin") === "1";
 
     const QUIZZES = [
       {
@@ -160,29 +233,44 @@
       }
     ];
 
-    const state = { stage: "ALL", search: "", selectedQuizId: QUIZZES[0]?.quizId || "" };
+    const state = {
+      stage: "ALL",
+      search: "",
+      selectedQuizId: "ALL_EXAMS",
+      studentQuery: "",
+      allDocs: []
+    };
+
     const quizGrid = document.getElementById("quizGrid");
     const selectEl = document.getElementById("leaderboardQuizSelect");
-    const bodyEl = document.getElementById("leaderboardBody");
-    const statusEl = document.getElementById("dbStatus");
+    const listEl = document.getElementById("leaderboardList");
+    const podiumEl = document.getElementById("podiumBox");
+    const countEl = document.getElementById("studentsCount");
+    const adminStatusEl = document.getElementById("adminStatus");
 
     let db = null;
     try {
       if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
         const app = initializeApp(FIREBASE_CONFIG);
         db = getFirestore(app);
-        statusEl.textContent = `متصل بـ Firestore (${FIREBASE_CONFIG.projectId})`;
-      } else {
-        statusEl.textContent = "وضع معاينة محلي (أضف apiKey الخاص بـ Firebase لتفعيل القراءة المباشرة)";
+        if (isAdminView) {
+          adminStatusEl.textContent = `متصل بـ Firestore (${FIREBASE_CONFIG.projectId})`;
+          adminStatusEl.classList.add("visible");
+        }
       }
     } catch (e) {
-      statusEl.textContent = "تعذر تهيئة Firebase — راجع إعدادات الاتصال";
+      if (isAdminView) {
+        adminStatusEl.textContent = "تعذر تهيئة Firebase — راجع إعدادات الاتصال";
+        adminStatusEl.classList.add("visible");
+      }
     }
 
     function renderSelect() {
-      selectEl.innerHTML = QUIZZES.map(
-        q => `<option value="${q.quizId}">${q.title} (${q.quizId})</option>`
-      ).join("");
+      const options = [
+        `<option value="ALL_EXAMS">كل الطلاب (جميع الامتحانات)</option>`,
+        ...QUIZZES.map(q => `<option value="${q.quizId}">${q.title}</option>`)
+      ];
+      selectEl.innerHTML = options.join("");
       selectEl.value = state.selectedQuizId;
     }
 
@@ -223,41 +311,96 @@
       });
     }
 
-    async function loadLeaderboard(quizId) {
-      bodyEl.innerHTML = `<tr><td colspan="3">جاري التحميل...</td></tr>`;
-      if (!db) return;
+    function computePercent(d) {
+      if (typeof d.percentage === "number") return d.percentage;
+      if (d.total) return Math.round((Number(d.score || 0) / Number(d.total)) * 100);
+      return Number(d.score || 0);
+    }
 
+    function renderLeaderboardView() {
+      const quizId = state.selectedQuizId;
       const currentQuiz = QUIZZES.find(q => q.quizId === quizId);
       const matchKey = (currentQuiz?.matchText || "").toLowerCase();
 
+      const examFiltered = state.allDocs.filter(d => {
+        if (quizId === "ALL_EXAMS") return true;
+        if (d.quizId) return d.quizId === quizId;
+        const title = String(d.examTitle || "").toLowerCase();
+        return matchKey ? title.includes(matchKey) : true;
+      });
+
+      const ranked = examFiltered
+        .map(d => ({ ...d, _pct: computePercent(d) }))
+        .sort((a, b) =>
+          b._pct - a._pct ||
+          (Number(b.score || 0) - Number(a.score || 0)) ||
+          ((a.elapsedSeconds ?? 1e9) - (b.elapsedSeconds ?? 1e9))
+        )
+        .map((d, idx) => ({ ...d, _rank: idx + 1 }));
+
+      countEl.textContent = `${ranked.length} طالب`;
+
+      // منصة التتويج للمراكز 1، 2، 3
+      const medals = { 1: "🥇", 2: "🥈", 3: "🥉" };
+      const top3 = [1, 2, 3].map(r => ranked[r - 1]).filter(Boolean);
+      podiumEl.innerHTML = ranked.length
+        ? top3.map(d => {
+            const total = d.totalQuestions ?? d.total;
+            const scoreTxt = total ? `${d.score}/${total}` : `${d.score ?? 0}`;
+            return `
+              <div class="pod-card pod-${d._rank}">
+                <span class="medal">${medals[d._rank] || "🏅"}</span>
+                <div class="pod-name">${d.studentName || "طالب"}</div>
+                <div class="pod-score">${scoreTxt}</div>
+                <div class="pod-sub">${d._pct}% • #${d._rank}</div>
+              </div>
+            `;
+          }).join("")
+        : "";
+
+      const term = state.studentQuery.trim().toLowerCase();
+      const visibleRows = term
+        ? ranked.filter(d => String(d.studentName || "").toLowerCase().includes(term))
+        : ranked;
+
+      if (!visibleRows.length) {
+        listEl.innerHTML = `<div class="empty-msg">لا توجد نتائج مطابقة حالياً.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = visibleRows.map(d => {
+        const total = d.totalQuestions ?? d.total;
+        const scoreTxt = total ? `${d.score}/${total}` : `${d.score ?? 0}`;
+        const timeTxt = d.formattedTime ? ` • ⏱ ${d.formattedTime}` : "";
+        const topClass = d._rank <= 3 ? `top-${d._rank}` : "";
+        return `
+          <div class="lb-row ${topClass}">
+            <div class="rank-badge">#${d._rank}</div>
+            <div>
+              <div class="student-name">${d.studentName || "طالب"}</div>
+              <div class="student-meta">${d.examTitle || quizId}${timeTxt}</div>
+            </div>
+            <div class="score-box">
+              <div class="score-main">${scoreTxt}</div>
+              <div class="score-pct">${d._pct}%</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function loadLeaderboard() {
+      listEl.innerHTML = `<div class="empty-msg">جاري تحميل ترتيب الطلاب...</div>`;
+      if (!db) {
+        listEl.innerHTML = `<div class="empty-msg">تعذر الوصول لقاعدة النتائج حالياً.</div>`;
+        return;
+      }
       try {
         const snap = await getDocs(collection(db, LEADERBOARD_COLLECTION));
-        if (snap.empty) {
-          bodyEl.innerHTML = `<tr><td colspan="3">لا توجد نتائج مسجلة لهذا الامتحان بعد.</td></tr>`;
-          return;
-        }
-
-        const allRows = snap.docs.map(doc => doc.data());
-        const matched = allRows.filter(d => {
-          if (d.quizId) return d.quizId === quizId;
-          const title = String(d.examTitle || "").toLowerCase();
-          return matchKey ? title.includes(matchKey) : false;
-        });
-
-        const rows = (matched.length ? matched : allRows)
-          .sort((a, b) =>
-            (b.percentage ?? b.score ?? 0) - (a.percentage ?? a.score ?? 0) ||
-            (a.elapsedSeconds ?? 1e9) - (b.elapsedSeconds ?? 1e9)
-          )
-          .slice(0, 10);
-
-        bodyEl.innerHTML = rows.map((d, idx) => {
-          const total = d.totalQuestions ?? d.total;
-          const scoreText = total ? `${d.score}/${total}` : `${d.score ?? 0}`;
-          return `<tr><td>${idx + 1}</td><td>${d.studentName || "طالب"}</td><td>${scoreText}</td></tr>`;
-        }).join("");
+        state.allDocs = snap.docs.map(doc => doc.data());
+        renderLeaderboardView();
       } catch (err) {
-        bodyEl.innerHTML = `<tr><td colspan="3">تعذر تحميل النتائج (راجع قواعد Firestore).</td></tr>`;
+        listEl.innerHTML = `<div class="empty-msg">تعذر تحميل النتائج حالياً.</div>`;
       }
     }
 
@@ -277,12 +420,17 @@
 
     selectEl.addEventListener("change", e => {
       state.selectedQuizId = e.target.value;
-      loadLeaderboard(state.selectedQuizId);
+      renderLeaderboardView();
+    });
+
+    document.getElementById("studentFilterInput").addEventListener("input", e => {
+      state.studentQuery = e.target.value;
+      renderLeaderboardView();
     });
 
     renderSelect();
     renderQuizzes();
-    loadLeaderboard(state.selectedQuizId);
+    loadLeaderboard();
   </script>
 </body>
 </html>
