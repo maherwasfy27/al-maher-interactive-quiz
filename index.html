@@ -224,19 +224,46 @@ const FIREBASE_CONFIG = {
       });
     }
 
-    async function loadLeaderboard(quizId) {
-      bodyEl.innerHTML = `<tr><td colspan="3">جاري التحميل...</td></tr>`;
-      if (!db) {
-        const fallback = [
-          { name: "يوسف أحمد", score: "48/50" },
-          { name: "مريم حسن", score: "46/50" },
-          { name: "عمر محمود", score: "44/50" }
-        ];
-        bodyEl.innerHTML = fallback.map((r, i) =>
-          `<tr><td>${i + 1}</td><td>${r.name}</td><td>${r.score}</td></tr>`
-        ).join("");
-        return;
-      }
+   async function loadLeaderboard(quizId) {
+  bodyEl.innerHTML = `<tr><td colspan="3">جاري التحميل...</td></tr>`;
+  if (!db) return;
+
+  const currentQuiz = QUIZZES.find(q => q.quizId === quizId);
+  const matchKey = (currentQuiz?.matchText || "").toLowerCase();
+
+  try {
+    const snap = await getDocs(collection(db, LEADERBOARD_COLLECTION));
+    if (snap.empty) {
+      bodyEl.innerHTML = `<tr><td colspan="3">لا توجد نتائج مسجلة لهذا الامتحان بعد.</td></tr>`;
+      return;
+    }
+
+    const rows = snap.docs
+      .map(doc => doc.data())
+      .filter(d => {
+        if (d.quizId) return d.quizId === quizId;
+        const title = String(d.examTitle || "").toLowerCase();
+        return matchKey ? title.includes(matchKey) : true;
+      })
+      .sort((a, b) =>
+        (b.percentage ?? b.score ?? 0) - (a.percentage ?? a.score ?? 0) ||
+        (a.elapsedSeconds ?? 1e9) - (b.elapsedSeconds ?? 1e9)
+      )
+      .slice(0, 10);
+
+    if (!rows.length) {
+      bodyEl.innerHTML = `<tr><td colspan="3">لا توجد نتائج مسجلة لهذا الامتحان بعد.</td></tr>`;
+      return;
+    }
+
+    bodyEl.innerHTML = rows.map((d, idx) => {
+      const scoreText = d.total ? `${d.score}/${d.total}` : `${d.score ?? 0}`;
+      return `<tr><td>${idx + 1}</td><td>${d.studentName || "طالب"}</td><td>${scoreText}</td></tr>`;
+    }).join("");
+  } catch (err) {
+    bodyEl.innerHTML = `<tr><td colspan="3">تعذر تحميل النتائج (راجع قواعد Firestore).</td></tr>`;
+  }
+}
 
       try {
         const q = query(collection(db, LEADERBOARD_COLLECTION), where("quizId", "==", quizId));
