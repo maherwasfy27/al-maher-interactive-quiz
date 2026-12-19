@@ -1,1 +1,1 @@
-Al-Maher Interactive Trigonometry Quiz
+Al-Maher Interactive  Quiz
