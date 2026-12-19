@@ -77,7 +77,6 @@
     .card p { margin: 0; color: var(--muted); font-size: 13px; }
     .card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    /* لوحة الصدارة المميزة */
     .panel {
       background: linear-gradient(180deg, #FFFFFF 0%, #F7FBFE 100%);
       border: 1px solid var(--border);
@@ -103,7 +102,6 @@
       background: #fff; font-size: 14px; color: var(--text);
     }
 
-    /* منصة التتويج للمراكز الثلاثة الأولى */
     .podium {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-items: end; margin: 12px 0 16px;
     }
@@ -340,7 +338,6 @@
 
       countEl.textContent = `${ranked.length} طالب`;
 
-      // منصة التتويج للمراكز 1، 2، 3
       const medals = { 1: "🥇", 2: "🥈", 3: "🥉" };
       const top3 = [1, 2, 3].map(r => ranked[r - 1]).filter(Boolean);
       podiumEl.innerHTML = ranked.length
