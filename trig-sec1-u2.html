@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al-Maher In Math — بوابة الامتحانات التفاعلية</title>
+  <style>
+    :root {
+      --navy: #0F3B5A;
+      --navy-2: #114B6B;
+      --green: #0B6B3A;
+      --orange: #D97A2B;
+      --bg: #F4F8FB;
+      --surface: #FFFFFF;
+      --text: #14222C;
+      --muted: #586B78;
+      --border: #DCE6EE;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(180deg, #EBFDFF 0%, var(--bg) 280px);
+      color: var(--text);
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 70%, var(--green) 100%);
+      color: #fff;
+      padding: 28px 20px;
+      border-bottom: 4px solid var(--orange);
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .logo-badge {
+      width: 56px; height: 56px; border-radius: 16px; background: var(--surface); color: var(--navy);
+      display: grid; place-items: center; font-weight: 900; font-size: 24px; border: 3px solid var(--orange);
+    }
+    .hero h1 { margin: 0; font-size: 24px; }
+    .slogan { margin: 4px 0 0; color: #FFE4C4; font-size: 14px; font-weight: 600; }
+    .meta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      border: 0; border-radius: 10px; padding: 10px 14px; font-size: 14px; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-orange { background: var(--orange); color: #fff; }
+    .btn-light { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-outline { background: #fff; color: var(--navy); border: 1px solid var(--border); }
+    .toolbar { margin: 22px 0 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--navy); font-weight: 700; cursor: pointer;
+    }
+    .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .search { min-width: 240px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: #fff; font-size: 14px; }
+    .layout { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; padding-bottom: 40px; }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--navy-2);
+      border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #EBFDFF; color: var(--navy); }
+    .card h3 { margin: 8px 0 6px; font-size: 18px; color: var(--navy); }
+    .card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; height: fit-content; }
+    .panel h2 { margin: 0 0 10px; font-size: 18px; color: var(--navy); }
+    .status { font-size: 12px; padding: 6px 10px; border-radius: 8px; background: #F2F6F9; color: var(--muted); margin-bottom: 12px; }
+    select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 12px; font-size: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: right; }
+    th { color: var(--navy); }
+    footer { text-align: center; color: var(--muted); font-size: 13px; padding: 20px 16px 34px; border-top: 1px solid var(--border); background: #fff; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-top">
+      <div class="brand">
+        <div class="logo-badge">M</div>
+        <div>
+          <h1>Al-Maher In Math — الماهر في الماث</h1>
+          <div class="slogan">Stop. Think. Do. • Mr. Maher Wasfy</div>
+        </div>
+      </div>
+      <div class="meta-actions">
+        <a class="btn btn-light" href="https://youtube.com/@maherwasfy" target="_blank" rel="noopener">YouTube</a>
+        <a class="btn btn-orange" href="https://wa.me/201225139573" target="_blank" rel="noopener">WhatsApp: 01225139573</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="filters" id="stageFilters">
+        <button class="chip active" type="button" data-stage="ALL">الكل</button>
+        <button class="chip" type="button" data-stage="Primary">Primary</button>
+        <button class="chip" type="button" data-stage="Prep">Prep</button>
+        <button class="chip" type="button" data-stage="Secondary">Secondary</button>
+        <button class="chip" type="button" data-stage="University">University</button>
+      </div>
+      <input class="search" id="searchInput" type="search" placeholder="ابحث باسم الامتحان أو quizId..." />
+    </div>
+
+    <div class="layout">
+      <section class="grid" id="quizGrid"></section>
+
+      <aside class="panel">
+        <h2>لوحة الصدارة المباشرة</h2>
+        <div class="status" id="dbStatus">جاري فحص اتصال Firebase...</div>
+        <label for="leaderboardQuizSelect">اختر الامتحان:</label>
+        <select id="leaderboardQuizSelect"></select>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>الطالب</th>
+              <th>الدرجة</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardBody"></tbody>
+        </table>
+      </aside>
+    </div>
+  </main>
+
+  <footer>الماهر في الماث — ماهر وصفي • معلم رياضيات لغات • 01225139573</footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+    import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDuxXfIHEMyCcGPutXJ_2SGSweLs_01tjY",
+      authDomain: "al-maher-interactive-arena.firebaseapp.com",
+      databaseURL: "https://al-maher-interactive-arena-default-rtdb.firebaseio.com",
+      projectId: "al-maher-interactive-arena",
+      storageBucket: "al-maher-interactive-arena.firebasestorage.app",
+      messagingSenderId: "925982629803",
+      appId: "1:925982629803:web:ab75e43c95279f201fbcee",
+      measurementId: "G-SF1QQBPXD0"
+    };
+
+    const LEADERBOARD_COLLECTION = "al_maher_leaderboard";
+
+    const QUIZZES = [
+      {
+        quizId: "trig-sec1-u2",
+        title: "Secondary 1 — Trigonometry (Unit 2)",
+        stage: "Secondary",
+        file: "trig-sec1-u2.html",
+        matchText: "test 4",
+        questions: 15,
+        duration: "25 min"
+      }
+    ];
+
+    const state = { stage: "ALL", search: "", selectedQuizId: QUIZZES[0]?.quizId || "" };
+    const quizGrid = document.getElementById("quizGrid");
+    const selectEl = document.getElementById("leaderboardQuizSelect");
+    const bodyEl = document.getElementById("leaderboardBody");
+    const statusEl = document.getElementById("dbStatus");
+
+    let db = null;
+    try {
+      if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
+        const app = initializeApp(FIREBASE_CONFIG);
+        db = getFirestore(app);
+        statusEl.textContent = `متصل بـ Firestore (${FIREBASE_CONFIG.projectId})`;
+      } else {
+        statusEl.textContent = "وضع معاينة محلي (أضف apiKey الخاص بـ Firebase لتفعيل القراءة المباشرة)";
+      }
+    } catch (e) {
+      statusEl.textContent = "تعذر تهيئة Firebase — راجع إعدادات الاتصال";
+    }
+
+    function renderSelect() {
+      selectEl.innerHTML = QUIZZES.map(
+        q => `<option value="${q.quizId}">${q.title} (${q.quizId})</option>`
+      ).join("");
+      selectEl.value = state.selectedQuizId;
+    }
+
+    function renderQuizzes() {
+      const filtered = QUIZZES.filter(q => {
+        const matchStage = state.stage === "ALL" || q.stage === state.stage;
+        const term = state.search.trim().toLowerCase();
+        const matchSearch = !term ||
+          q.title.toLowerCase().includes(term) ||
+          q.quizId.toLowerCase().includes(term);
+        return matchStage && matchSearch;
+      });
+
+      quizGrid.innerHTML = filtered.map(q => {
+        const url = `${q.file}?quizId=${encodeURIComponent(q.quizId)}`;
+        return `
+          <article class="card">
+            <div>
+              <span class="tag">${q.stage}</span>
+              <h3>${q.title}</h3>
+              <p>${q.questions} أسئلة • ${q.duration} • <code>${q.quizId}</code></p>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-navy" href="${url}">ابدأ الامتحان</a>
+              <button class="btn btn-outline" type="button" data-copy="${url}">نسخ الرابط</button>
+            </div>
+          </article>
+        `;
+      }).join("") || `<p>لا توجد امتحانات مطابقة للبحث الحالي.</p>`;
+
+      quizGrid.querySelectorAll("[data-copy]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const fullUrl = new URL(btn.dataset.copy, window.location.href).href;
+          try { await navigator.clipboard?.writeText(fullUrl); } catch (e) {}
+          btn.textContent = "تم النسخ ✓";
+          setTimeout(() => (btn.textContent = "نسخ الرابط"), 1500);
+        });
+      });
+    }
+
+    async function loadLeaderboard(quizId) {
+      bodyEl.innerHTML = `<tr><td colspan="3">جاري التحميل...</td></tr>`;
+      if (!db) return;
+
+      const currentQuiz = QUIZZES.find(q => q.quizId === quizId);
+      const matchKey = (currentQuiz?.matchText || "").toLowerCase();
+
+      try {
+        const snap = await getDocs(collection(db, LEADERBOARD_COLLECTION));
+        if (snap.empty) {
+          bodyEl.innerHTML = `<tr><td colspan="3">لا توجد نتائج مسجلة لهذا الامتحان بعد.</td></tr>`;
+          return;
+        }
+
+        const allRows = snap.docs.map(doc => doc.data());
+        const matched = allRows.filter(d => {
+          if (d.quizId) return d.quizId === quizId;
+          const title = String(d.examTitle || "").toLowerCase();
+          return matchKey ? title.includes(matchKey) : false;
+        });
+
+        const rows = (matched.length ? matched : allRows)
+          .sort((a, b) =>
+            (b.percentage ?? b.score ?? 0) - (a.percentage ?? a.score ?? 0) ||
+            (a.elapsedSeconds ?? 1e9) - (b.elapsedSeconds ?? 1e9)
+          )
+          .slice(0, 10);
+
+        bodyEl.innerHTML = rows.map((d, idx) => {
+          const total = d.totalQuestions ?? d.total;
+          const scoreText = total ? `${d.score}/${total}` : `${d.score ?? 0}`;
+          return `<tr><td>${idx + 1}</td><td>${d.studentName || "طالب"}</td><td>${scoreText}</td></tr>`;
+        }).join("");
+      } catch (err) {
+        bodyEl.innerHTML = `<tr><td colspan="3">تعذر تحميل النتائج (راجع قواعد Firestore).</td></tr>`;
+      }
+    }
+
+    document.getElementById("stageFilters").addEventListener("click", e => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      state.stage = btn.dataset.stage;
+      renderQuizzes();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      state.search = e.target.value;
+      renderQuizzes();
+    });
+
+    selectEl.addEventListener("change", e => {
+      state.selectedQuizId = e.target.value;
+      loadLeaderboard(state.selectedQuizId);
+    });
+
+    renderSelect();
+    renderQuizzes();
+    loadLeaderboard(state.selectedQuizId);
+  </script>
+</body>
+</html>
