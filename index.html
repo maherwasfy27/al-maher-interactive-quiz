@@ -135,14 +135,17 @@
       getFirestore, collection, query, where, getDocs
     } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
 
-    const FIREBASE_CONFIG = {
-      apiKey: "",
-      authDomain: "",
-      projectId: "al-maher-interactive-arena",
-      storageBucket: "",
-      messagingSenderId: "",
-      appId: ""
-    };
+   // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyDuxXfIHEMyCcGPutXJ_2SGSweLs_01tjY",
+  authDomain: "al-maher-interactive-arena.firebaseapp.com",
+  databaseURL: "https://al-maher-interactive-arena-default-rtdb.firebaseio.com",
+  projectId: "al-maher-interactive-arena",
+  storageBucket: "al-maher-interactive-arena.firebasestorage.app",
+  messagingSenderId: "925982629803",
+  appId: "1:925982629803:web:ab75e43c95279f201fbcee",
+  measurementId: "G-SF1QQBPXD0"
+};
 
     const LEADERBOARD_COLLECTION = "al_maher_leaderboard";
 
