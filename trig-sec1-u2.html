@@ -68,7 +68,8 @@
     .card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; height: fit-content; }
     .panel h2 { margin: 0 0 10px; font-size: 18px; color: var(--navy); }
-    .status { font-size: 12px; padding: 6px 10px; border-radius: 8px; background: #F2F6F9; color: var(--muted); margin-bottom: 12px; }
+    .status { display: none; font-size: 12px; padding: 6px 10px; border-radius: 8px; background: #F2F6F9; color: var(--muted); margin-bottom: 12px; }
+    .status.visible { display: block; }
     select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 12px; font-size: 14px; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: right; }
@@ -145,6 +146,7 @@
     };
 
     const LEADERBOARD_COLLECTION = "al_maher_leaderboard";
+    const isAdminView = new URLSearchParams(window.location.search).get("admin") === "1";
 
     const QUIZZES = [
       {
@@ -164,22 +166,37 @@
     const bodyEl = document.getElementById("leaderboardBody");
     const statusEl = document.getElementById("dbStatus");
 
+    function escapeHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     let db = null;
     try {
       if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
         const app = initializeApp(FIREBASE_CONFIG);
         db = getFirestore(app);
-        statusEl.textContent = `متصل بـ Firestore (${FIREBASE_CONFIG.projectId})`;
-      } else {
+        if (isAdminView) {
+          statusEl.textContent = `متصل بـ Firestore (${FIREBASE_CONFIG.projectId})`;
+          statusEl.classList.add("visible");
+        }
+      } else if (isAdminView) {
         statusEl.textContent = "وضع معاينة محلي (أضف apiKey الخاص بـ Firebase لتفعيل القراءة المباشرة)";
+        statusEl.classList.add("visible");
       }
     } catch (e) {
-      statusEl.textContent = "تعذر تهيئة Firebase — راجع إعدادات الاتصال";
+      if (isAdminView) {
+        statusEl.textContent = "تعذر تهيئة Firebase — راجع إعدادات الاتصال";
+        statusEl.classList.add("visible");
+      }
     }
 
     function renderSelect() {
       selectEl.innerHTML = QUIZZES.map(
-        q => `<option value="${q.quizId}">${q.title} (${q.quizId})</option>`
+        q => `<option value="${escapeHtml(q.quizId)}">${escapeHtml(q.title)} (${escapeHtml(q.quizId)})</option>`
       ).join("");
       selectEl.value = state.selectedQuizId;
     }
@@ -199,13 +216,13 @@
         return `
           <article class="card">
             <div>
-              <span class="tag">${q.stage}</span>
-              <h3>${q.title}</h3>
-              <p>${q.questions} أسئلة • ${q.duration} • <code>${q.quizId}</code></p>
+              <span class="tag">${escapeHtml(q.stage)}</span>
+              <h3>${escapeHtml(q.title)}</h3>
+              <p>${escapeHtml(q.questions)} أسئلة • ${escapeHtml(q.duration)} • <code>${escapeHtml(q.quizId)}</code></p>
             </div>
             <div class="card-actions">
-              <a class="btn btn-navy" href="${url}">ابدأ الامتحان</a>
-              <button class="btn btn-outline" type="button" data-copy="${url}">نسخ الرابط</button>
+              <a class="btn btn-navy" href="${escapeHtml(url)}">ابدأ الامتحان</a>
+              <button class="btn btn-outline" type="button" data-copy="${escapeHtml(url)}">نسخ الرابط</button>
             </div>
           </article>
         `;
@@ -252,7 +269,7 @@
         bodyEl.innerHTML = rows.map((d, idx) => {
           const total = d.totalQuestions ?? d.total;
           const scoreText = total ? `${d.score}/${total}` : `${d.score ?? 0}`;
-          return `<tr><td>${idx + 1}</td><td>${d.studentName || "طالب"}</td><td>${scoreText}</td></tr>`;
+          return `<tr><td>${idx + 1}</td><td>${escapeHtml(d.studentName || "طالب")}</td><td>${escapeHtml(scoreText)}</td></tr>`;
         }).join("");
       } catch (err) {
         bodyEl.innerHTML = `<tr><td colspan="3">تعذر تحميل النتائج (راجع قواعد Firestore).</td></tr>`;
